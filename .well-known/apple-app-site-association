@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "VXXNN5QSSQ.dk.formcoach.app"
+        ],
+        "components": [
+          {
+            "/": "/i/",
+            "?": {
+              "k": "????????"
+            }
+          },
+          {
+            "/": "/i/????????"
+          }
+        ]
+      }
+    ]
+  }
+}

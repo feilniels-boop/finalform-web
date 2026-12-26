@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-bui2V/OViCnBbU9ZVmaemRMPJYSlNZXLmKDkJxaZtYU='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="same-origin">
+<title>Page not found | Final Form</title>
+<meta name="description" content="There's nothing at this address. Try one of these:">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00843f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08824a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<div class="del lav groen">
+<header class="top"><a class="maerke" href="/" aria-label="Final Form"><svg viewBox="30 12 140 176" width="22" height="28" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round" aria-hidden="true"><path d="M88 30 78 46 48 56 38 78 70 73 88 90ZM39 96 67 90 88 110V138L78 144 57 124ZM88 160 80 164 83 178H88Z" opacity=".42"/><path d="M88 30 78 46 48 56 38 78 70 73 88 90ZM39 96 67 90 88 110V138L78 144 57 124ZM88 160 80 164 83 178H88Z" transform="matrix(-1 0 0 1 200 0)"/><rect x="97" y="16" width="6" height="168" rx="3" stroke="none"/></svg>Final Form</a></header>
+</div>
+<main class="del laes">
+<div lang="en" data-sprog>
+<h1>Page not found</h1>
+<p>There's nothing at this address. Try one of these:</p>
+<ul>
+<li><a href="/">Go to the front page</a></li>
+<li><a href="/i/">Got a code from a friend? See how to use it</a></li>
+<li><a href="/support/">Support</a></li>
+</ul>
+</div>
+<div lang="da" data-sprog>
+<h1>Siden findes ikke</h1>
+<p>Der er ikke noget på den her adresse. Prøv en af disse:</p>
+<ul>
+<li><a href="/da/">Gå til forsiden</a></li>
+<li><a href="/i/">Har du fået en kode af en ven? Se, hvordan du bruger den</a></li>
+<li><a href="/da/support/">Support</a></li>
+</ul>
+</div>
+</main>
+<script>(function(){var m=/^\/i\/([^/]+)\/?$/.exec(location.pathname);if(m)return location.replace("/i/?k="+m[1]);var d=/^da\b/i.test(navigator.language)||/^\/da\//.test(location.pathname),v=d?"da":"en";document.documentElement.lang=v;document.title=document.querySelector("[data-sprog][lang="+v+"] h1").textContent+" | Final Form";document.querySelectorAll("[data-sprog]").forEach(function(e){e.hidden=e.lang!==v})})()</script>
+</body>
+</html>

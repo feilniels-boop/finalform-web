@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="app-store" content="" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-Z0N5nuSk1gBFJVKbTPmJGPJveHBUUjSYpGwTYjRrbzE='; style-src 'sha256-sxmuqT1vHrqBJh04TBF/48ZbMILSKSOdBtoJ1gfs3hw=' 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="same-origin" />
+    <meta name="robots" content="noindex" />
+    <title>Final Form</title>
+    <meta name="theme-color" content="#00843f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08824a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 1.25rem;
+        font: 1.125rem/1.5 system-ui, sans-serif;
+      }
+      button {
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .top button {
+        min-height: 2.75rem;
+        padding: 0;
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      #title {
+        margin-top: clamp(1.75rem, 4vw, 4rem);
+        font-size: min(2.75rem, 8vw);
+        line-height: 1;
+      }
+      #body {
+        margin-top: 0.9rem;
+      }
+      #code,
+      #copy {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 27rem;
+        border-radius: 1rem;
+        text-align: center;
+      }
+      #code {
+        padding: 1.3rem 0.25rem;
+        background: #fff;
+        box-shadow: 0 5px 0 #b0dec4;
+        color: #16202b;
+        font: 800 min(10vw, 3.2rem) / 1 "Bricolage Grotesque", system-ui, sans-serif;
+        white-space: nowrap;
+        -webkit-user-select: all;
+        user-select: all;
+      }
+      #copy {
+        display: block;
+        min-height: 3.5rem;
+        margin-top: 1.25rem;
+        padding: 0.75rem 1rem;
+        border: 2px solid;
+        font-weight: 700;
+      }
+      #note {
+        min-height: 1.5em;
+        margin-top: 0.6rem;
+        font-size: 1rem;
+      }
+      #soon,
+      #store {
+        margin-top: 0.75rem;
+      }
+      .tank {
+        aspect-ratio: 833 / 676;
+        background: url("/tank.webp") center bottom / contain no-repeat;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="/stil.css" />
+  </head>
+  <body>
+    <main>
+      <section class="del helt groen">
+        <header class="top">
+          <a class="maerke" id="home" href="/"><svg viewBox="30 12 140 176" width="22" height="28" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round" aria-hidden="true"><path d="M88 30 78 46 48 56 38 78 70 73 88 90ZM39 96 67 90 88 110V138L78 144 57 124ZM88 160 80 164 83 178H88Z" opacity=".42"/><path d="M88 30 78 46 48 56 38 78 70 73 88 90ZM39 96 67 90 88 110V138L78 144 57 124ZM88 160 80 164 83 178H88Z" transform="matrix(-1 0 0 1 200 0)"/><rect x="97" y="16" width="6" height="168" rx="3" stroke="none"/></svg>Final Form</a>
+          <button id="other" type="button"></button>
+        </header>
+        <div class="felt">
+          <div class="ord">
+            <h1 id="title"></h1>
+            <p id="body"></p>
+            <p id="code" hidden></p>
+            <button id="copy" type="button" hidden></button>
+            <p id="note" role="status"></p>
+            <a class="hent" id="store" rel="noreferrer" hidden></a>
+            <p class="snart" id="soon" hidden></p>
+          </div>
+          <div class="tank" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="bund">
+      <nav aria-label="Final Form">
+        <a id="privacy"></a>
+        <a id="terms"></a>
+        <a id="support"></a>
+      </nav>
+    </footer>
+    <script>
+      "use strict";
+      (function () {
+        var APP_STORE_URL = document.querySelector('meta[name="app-store"]').content;
+        var TEXT = {
+          da: {
+            title: "Du er inviteret",
+            badTitle: "Linket virker ikke",
+            homeTitle: "Har du en kode fra en ven?",
+            body: "Hent appen, åbn Fællesskab, og tryk på Venner. Tilføj så din ven med koden her.",
+            bad: "Bed din ven om et nyt, eller om koden på 8 tegn.",
+            home: "Åbn appen, gå til Fællesskab, tryk på Venner, og skriv den ind.",
+            store: "Hent appen",
+            soon: "Kommer snart i App Store",
+            copy: "Kopiér koden",
+            copied: "Koden er kopieret. Indsæt den i appen.",
+            manual: "Hold fingeren på koden for at kopiere den.",
+            root: "/da/",
+            privacy: "Privatliv",
+            terms: "Vilkår",
+          },
+          en: {
+            title: "You're invited",
+            badTitle: "This link doesn't work",
+            homeTitle: "Got a code from a friend?",
+            body: "Get the app, open Community and tap Friends. Then add your friend with this code.",
+            bad: "Ask your friend for a new one, or for their 8-character code.",
+            home: "Open the app, go to Community, tap Friends and type it in.",
+            store: "Get the app",
+            soon: "Coming soon to the App Store",
+            copy: "Copy the code",
+            copied: "The code is copied. Paste it in the app.",
+            manual: "Press and hold the code to copy it.",
+            root: "/",
+            privacy: "Privacy",
+            terms: "Terms",
+          },
+        };
+        var lang = /^da\b/i.test(navigator.language || "") ? "da" : "en";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var given = new URLSearchParams(location.search).getAll("k");
+        var path = /\/i\/([^/]+)\/?$/.exec(location.pathname);
+        if (path && path[1] !== "index.html") given.push(path[1]);
+        var code = given.length === 1 && /^[A-HJ-NP-Z2-9]{8}$/i.test(given[0]) ? given[0].toUpperCase() : null;
+
+        var invited = given.length > 0;
+        var inStore = /^https:\/\/apps\.apple\.com\//.test(APP_STORE_URL);
+        var shown = code ? code.slice(0, 4) + "-" + code.slice(4) : "";
+
+        var show = function () {
+          var t = TEXT[lang];
+          document.documentElement.lang = lang;
+          $("title").textContent = code ? t.title : invited ? t.badTitle : t.homeTitle;
+          document.title = $("title").textContent + " | Final Form";
+          $("body").textContent = code ? t.body : invited ? t.bad : t.home;
+          $("copy").textContent = t.copy;
+          $("store").textContent = t.store;
+          $("soon").textContent = t.soon;
+          $("note").textContent = "";
+          $("other").textContent = lang === "da" ? "English" : "Dansk";
+          $("other").lang = lang === "da" ? "en" : "da";
+          $("home").href = t.root;
+          ["privacy", "terms", "support"].forEach(function (x) {
+            $(x).textContent = t[x] || "Support";
+            $(x).href = t.root + x + "/";
+          });
+        };
+        show();
+        $("other").addEventListener("click", function () {
+          lang = lang === "da" ? "en" : "da";
+          show();
+        });
+
+        if (inStore) $("store").href = APP_STORE_URL;
+        $("store").hidden = !inStore;
+        $("soon").hidden = inStore;
+        $("code").textContent = shown;
+        $("code").hidden = $("copy").hidden = !code;
+        $("copy").addEventListener("click", function () {
+          var done = function (key) {
+            $("note").textContent = TEXT[lang][key];
+          };
+          if (!navigator.clipboard) return done("manual");
+          navigator.clipboard.writeText(shown).then(
+            function () {
+              done("copied");
+            },
+            function () {
+              done("manual");
+            },
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>

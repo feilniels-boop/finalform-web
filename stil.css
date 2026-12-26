@@ -1,0 +1,402 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/bricolage.woff2") format("woff2");
+}
+:root {
+  color-scheme: light dark;
+  --bund: #fff;
+  --felt: #f0f3f6;
+  --skrift: #16202b;
+  --skrift2: #515c6b;
+  --groen: #00843f;
+  --groen-tekst: #00713a;
+  --roed: #d3122e;
+  --blaa: #0a56d6;
+  --gul: #ffc400;
+  --menu: #16202b;
+  --rund: clamp(1.75rem, 4vw, 3rem);
+  --side: max(1.25rem, calc((100vw - 70rem) / 2));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bund: #262a2d;
+    --felt: #363c40;
+    --skrift: #f5f3ee;
+    --skrift2: #c6ccd1;
+    --groen: #08824a;
+    --groen-tekst: #7adaa4;
+    --roed: #d6203a;
+    --blaa: #2567e0;
+    --menu: #181c1f;
+  }
+}
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--menu);
+  color: var(--skrift);
+  font: 1.125rem/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+@media (max-width: 16rem) {
+  body {
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "opsz" 40;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.del {
+  position: relative;
+  z-index: var(--lag);
+  margin-top: calc(-1 * var(--rund));
+  padding: calc(var(--rund) + clamp(3.5rem, 8vw, 6.5rem)) var(--side) clamp(3.5rem, 8vw, 6.5rem);
+  border-radius: 0 0 var(--rund) var(--rund);
+  background: var(--flade, var(--bund));
+  color: var(--paa, var(--skrift));
+}
+.del:nth-of-type(1) {
+  --lag: 7;
+}
+.del:nth-of-type(2) {
+  --lag: 6;
+}
+.del:nth-of-type(3) {
+  --lag: 5;
+}
+.del:nth-of-type(4) {
+  --lag: 4;
+}
+.del:nth-of-type(5) {
+  --lag: 3;
+}
+.del:nth-of-type(6) {
+  --lag: 2;
+}
+.del:nth-of-type(7) {
+  --lag: 1;
+}
+.del h2 {
+  font-size: min(clamp(2.25rem, 1.2rem + 4vw, 4.25rem), 13vw);
+}
+.del p {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+.tekst {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  align-content: center;
+}
+.note {
+  font-weight: 600;
+}
+.groen {
+  --flade: var(--groen);
+  --paa: #fff;
+}
+.gul {
+  --flade: var(--gul);
+  --paa: #16202b;
+}
+.roed {
+  --flade: var(--roed);
+  --paa: #fff;
+}
+.blaa {
+  --flade: var(--blaa);
+  --paa: #fff;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.maerke {
+  gap: 0.6rem;
+  margin-right: auto;
+  font: 700 1.4rem/1 "Bricolage Grotesque", -apple-system, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.maerke svg {
+  height: 1.3em;
+  width: auto;
+}
+
+.helt {
+  padding-top: 1rem;
+  padding-bottom: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+.helt h1 {
+  margin-top: clamp(2rem, 6vw, 5rem);
+  font-size: min(clamp(3rem, 1rem + 7vw, 6.75rem), 15.5vw);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+.helt p {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+.helt .snart {
+  font: 800 1.5rem/1.15 "Bricolage Grotesque", -apple-system, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.hent {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 0 #b0dec4;
+  color: #00713a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.helt .tank {
+  width: min(100%, 27rem);
+  margin: 2rem auto 0;
+}
+
+.skaerm {
+  overflow: hidden;
+  width: 100%;
+  max-width: 27.5rem;
+  border-radius: 1.5rem;
+  background: #fff;
+}
+.del.ned {
+  padding-bottom: 0;
+}
+.ned .skaerm {
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+.gul .skaerm {
+  border-radius: 0;
+}
+.chat .skaerm {
+  border: 2px solid var(--felt);
+}
+.ned .tekst {
+  padding-bottom: 2.5rem;
+}
+.skaerm {
+  margin-top: 2.5rem;
+}
+.ned .skaerm {
+  margin-top: 0;
+}
+
+.par {
+  display: grid;
+  gap: 4rem;
+}
+.svag {
+  --flade: var(--felt);
+}
+.pris ul {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.pris h3 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+.pris .par {
+  gap: 2.5rem;
+  margin-block: 2.5rem;
+}
+.pris .par > * {
+  padding-top: 1.25rem;
+  border-top: 4px solid var(--groen);
+}
+
+.bund {
+  padding: calc(var(--rund) + 3rem) var(--side) 3rem;
+  margin-top: calc(-1 * var(--rund));
+  background: var(--menu);
+  color: #fff;
+}
+.bund h2 {
+  font-size: 1.6rem;
+}
+.bund p {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: #c6d0db;
+  font-size: 1rem;
+}
+.bund nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 2rem;
+}
+.bund nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.bund h2 + p {
+  margin-top: 1.25rem;
+}
+
+.del.lav {
+  --lag: 2;
+  padding-block: 1rem;
+  margin-top: 0;
+}
+.del.laes {
+  --lag: 1;
+  padding-top: calc(var(--rund) + 2rem);
+}
+.laes article,
+.laes > div {
+  max-width: 42rem;
+}
+.laes h1 {
+  font-size: min(clamp(2.5rem, 1.5rem + 3vw, 4rem), 13vw);
+}
+.laes h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.laes p {
+  max-width: none;
+  margin-top: 0.9rem;
+}
+.laes ul {
+  margin-top: 0.9rem;
+  padding-left: 1.25rem;
+}
+.laes li {
+  margin-top: 0.5rem;
+}
+.laes a {
+  color: var(--groen-tekst);
+  overflow-wrap: anywhere;
+}
+.laes .updated {
+  color: var(--skrift2);
+}
+.laes [data-sprog] li a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+.laes [data-sprog] ul {
+  padding-left: 0;
+  list-style: none;
+}
+.laes [data-sprog] + [data-sprog] {
+  margin-top: 3rem;
+}
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 56rem) {
+  .helt .felt,
+  .to {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+    gap: 5rem;
+  }
+  .helt .felt {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .helt .ord {
+    padding-bottom: 5rem;
+  }
+  .helt .tank {
+    align-self: end;
+    width: 128%;
+    max-width: none;
+    margin: 0 -18% 0 -10%;
+  }
+  .skaerm {
+    margin-top: 0;
+  }
+  .ned .tekst {
+    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .to {
+    align-items: center;
+  }
+  .ned {
+    align-items: end;
+  }
+  .ned .tekst {
+    align-self: center;
+  }
+  .par {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem;
+  }
+  .pris .par {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .par .tekst {
+    align-content: start;
+  }
+  .par h2 {
+    font-size: 2.1rem;
+  }
+}
