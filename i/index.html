@@ -6,7 +6,7 @@
     <meta name="app-store" content="" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-Z0N5nuSk1gBFJVKbTPmJGPJveHBUUjSYpGwTYjRrbzE='; style-src 'sha256-sxmuqT1vHrqBJh04TBF/48ZbMILSKSOdBtoJ1gfs3hw=' 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'sha256-c+jfwoFj/ASIoPBY5mitotOn+o21KTlHiwGL+U9gwdQ='; style-src 'sha256-W/ZYKq25d8RQEU55hii785vZ04EX870caxF+gO8UbG8=' 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="same-origin" />
     <meta name="robots" content="noindex" />
@@ -80,6 +80,10 @@
       #store {
         margin-top: 0.75rem;
       }
+      #carry {
+        margin-top: 0.9rem;
+        font-size: 1rem;
+      }
       .tank {
         aspect-ratio: 833 / 676;
         background: url("/tank.webp") center bottom / contain no-repeat;
@@ -105,6 +109,7 @@
             <button id="copy" type="button" hidden></button>
             <p id="note" role="status"></p>
             <a class="hent" id="store" rel="noreferrer" hidden></a>
+            <p id="carry" hidden></p>
             <p class="snart" id="soon" hidden></p>
           </div>
           <div class="tank" aria-hidden="true"></div>
@@ -127,12 +132,16 @@
             title: "Du er inviteret",
             badTitle: "Linket virker ikke",
             homeTitle: "Har du en kode fra en ven?",
-            body: "Hent appen, åbn Fællesskab, og tryk på Venner. Tilføj så din ven med koden her.",
+            body: "Hent appen, åbn Fællesskab, og indsæt din invitation under Venner. Så får din ven en anmodning.",
+            personal: "Hent appen, åbn Fællesskab, og indsæt din invitation under Venner. Sig ja, så er I venner. Invitationen gælder i 7 dage.",
             bad: "Bed din ven om et nyt, eller om koden på 8 tegn.",
             home: "Åbn appen, gå til Fællesskab, tryk på Venner, og skriv den ind.",
             store: "Hent appen",
+            carry: "Din invitation kopieres samtidig.",
+            carried: "Invitationen er kopieret. Indsæt den i appen.",
             soon: "Kommer snart i App Store",
             copy: "Kopiér koden",
+            copyInvite: "Kopiér invitationen",
             copied: "Koden er kopieret. Indsæt den i appen.",
             manual: "Hold fingeren på koden for at kopiere den.",
             root: "/da/",
@@ -143,12 +152,16 @@
             title: "You're invited",
             badTitle: "This link doesn't work",
             homeTitle: "Got a code from a friend?",
-            body: "Get the app, open Community and tap Friends. Then add your friend with this code.",
+            body: "Get the app, open Community and paste your invite under Friends. Your friend will get a request.",
+            personal: "Get the app, open Community and paste your invite under Friends. Say yes, and you're friends. The invite works for 7 days.",
             bad: "Ask your friend for a new one, or for their 8-character code.",
             home: "Open the app, go to Community, tap Friends and type it in.",
             store: "Get the app",
+            carry: "This also copies your invite.",
+            carried: "Your invite is copied. Paste it in the app.",
             soon: "Coming soon to the App Store",
             copy: "Copy the code",
+            copyInvite: "Copy the invite",
             copied: "The code is copied. Paste it in the app.",
             manual: "Press and hold the code to copy it.",
             root: "/",
@@ -165,6 +178,10 @@
         if (path && path[1] !== "index.html") given.push(path[1]);
         var code = given.length === 1 && /^[A-HJ-NP-Z2-9]{8}$/i.test(given[0]) ? given[0].toUpperCase() : null;
 
+        var tokens = new URLSearchParams(location.search).getAll("t");
+        var token = code && tokens.length === 1 && /^[0-9a-f]{32}$/i.test(tokens[0]) ? tokens[0].toLowerCase() : null;
+        var link = location.origin + "/i/?k=" + code + (token ? "&t=" + token : "");
+
         var invited = given.length > 0;
         var inStore = /^https:\/\/apps\.apple\.com\//.test(APP_STORE_URL);
         var shown = code ? code.slice(0, 4) + "-" + code.slice(4) : "";
@@ -174,9 +191,10 @@
           document.documentElement.lang = lang;
           $("title").textContent = code ? t.title : invited ? t.badTitle : t.homeTitle;
           document.title = $("title").textContent + " | Final Form";
-          $("body").textContent = code ? t.body : invited ? t.bad : t.home;
-          $("copy").textContent = t.copy;
+          $("body").textContent = token ? t.personal : code ? t.body : invited ? t.bad : t.home;
+          $("copy").textContent = token ? t.copyInvite : t.copy;
           $("store").textContent = t.store;
+          $("carry").textContent = t.carry;
           $("soon").textContent = t.soon;
           $("note").textContent = "";
           $("other").textContent = lang === "da" ? "English" : "Dansk";
@@ -198,19 +216,27 @@
         $("soon").hidden = inStore;
         $("code").textContent = shown;
         $("code").hidden = $("copy").hidden = !code;
-        $("copy").addEventListener("click", function () {
+        $("carry").hidden = !code || !inStore;
+        var copy = function (text, said) {
           var done = function (key) {
             $("note").textContent = TEXT[lang][key];
           };
           if (!navigator.clipboard) return done("manual");
-          navigator.clipboard.writeText(shown).then(
+          navigator.clipboard.writeText(text).then(
             function () {
-              done("copied");
+              done(said);
             },
             function () {
               done("manual");
             },
           );
+        };
+        $("copy").addEventListener("click", function () {
+          if (token) copy(link, "carried");
+          else copy(shown, "copied");
+        });
+        $("store").addEventListener("click", function () {
+          if (code) copy(link, "carried");
         });
       })();
     </script>
